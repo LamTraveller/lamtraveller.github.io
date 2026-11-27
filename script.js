@@ -2,6 +2,8 @@
    Lamcellari · Portfolio script
      1. Animated network background (canvas)
      2. "Show more" toggles
+     3. Copy Discord handle
+     4. Showcase videos play in the page
    ========================================================== */
 
 
@@ -20,7 +22,7 @@
     if (localStorage.getItem("bgMotion") === "off") animate = false;
   } catch (e) { /* storage unavailable: ignore */ }
 
-  var RGB = "0, 229, 160";          // accent color
+  var RGB = "56, 189, 248";         // accent color (#38BDF8)
   var w = 0, h = 0, dpr = 1;
   var nodes = [];
   var linkDist = 140;
@@ -82,7 +84,7 @@
         var dy = nodes[i].y - nodes[j].y;
         var d = Math.sqrt(dx * dx + dy * dy);
         if (d < linkDist) {
-          ctx.strokeStyle = "rgba(" + RGB + "," + (0.28 * (1 - d / linkDist)).toFixed(3) + ")";
+          ctx.strokeStyle = "rgba(" + RGB + "," + (0.22 * (1 - d / linkDist)).toFixed(3) + ")";
           ctx.beginPath();
           ctx.moveTo(nodes[i].x, nodes[i].y);
           ctx.lineTo(nodes[j].x, nodes[j].y);
@@ -92,7 +94,7 @@
     }
 
     // dots
-    ctx.fillStyle = "rgba(" + RGB + ", 0.55)";
+    ctx.fillStyle = "rgba(" + RGB + ", 0.45)";
     for (var k = 0; k < nodes.length; k++) {
       ctx.beginPath();
       ctx.arc(nodes[k].x, nodes[k].y, 1.7, 0, Math.PI * 2);
@@ -167,3 +169,77 @@ document.querySelectorAll(".more").forEach(function (btn) {
     btn.textContent = open ? "Show less" : "Show more";
   });
 });
+
+
+/* ---------- 4. Showcase videos play in the page ---------- */
+// The thumbnail is a button; clicking it swaps in a YouTube player (privacy-friendly
+// youtube-nocookie domain), so visitors stay on the site and the iframe loads only on demand.
+document.querySelectorAll(".yt").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var id = btn.getAttribute("data-video");
+    if (!id) return;
+    var frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
+    frame.title = btn.getAttribute("data-title") || "Video";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    btn.parentNode.replaceChild(frame, btn);
+    frame.focus();
+  });
+});
+
+
+/* ---------- 3. Copy Discord handle ---------- */
+(function () {
+  var btn = document.getElementById("copy-discord");
+  var status = document.getElementById("copy-status");
+  if (!btn) return;
+
+  var label = btn.textContent;
+  var resetTimer = null;
+
+  // fallback for older browsers and non-HTTPS previews
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function show(ok) {
+    clearTimeout(resetTimer);
+    if (ok) {
+      btn.textContent = "Copied!";
+      btn.classList.add("done");
+      if (status) status.textContent = "Paste it into Discord's Add Friend box.";
+    } else {
+      btn.textContent = label;
+      if (status) status.textContent = "Couldn't copy. The handle is lamtrav.";
+    }
+    resetTimer = setTimeout(function () {
+      btn.textContent = label;
+      btn.classList.remove("done");
+      if (status) status.textContent = "";
+    }, 2200);
+  }
+
+  btn.addEventListener("click", function () {
+    var text = btn.getAttribute("data-copy") || "lamtrav";
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        function () { show(true); },
+        function () { show(legacyCopy(text)); }
+      );
+    } else {
+      show(legacyCopy(text));
+    }
+  });
+})();

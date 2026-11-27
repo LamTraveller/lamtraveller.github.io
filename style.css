@@ -9,25 +9,29 @@
      6. Panels and headings
      7. Lists (What I do, How it works)
      8. Project cards and grid
-     9. Pricing table
-    10. Contact links
-    11. Footer
-    12. Background canvas
-    13. Responsive
+     9. Featured project (Realm of Ethania)
+    10. Clean code section
+    11. Pricing tiers
+    12. Contact
+    13. Footer
+    14. Background canvas
+    15. Responsive
    ========================================================== */
 
 
 /* ---------- 1. Variables ---------- */
 :root {
   /* colors */
-  --bg: #0b0f14;
-  --panel: #121820;
-  --line: #1f2a36;
-  --text: #e6edf3;
-  --muted: #8b98a5;
-  --faint: #5a6978;
-  --accent: #00e5a0;
-  --on-accent: #04120d;
+  --bg: #0B0F17;          /* page background */
+  --panel: #121826;       /* cards / surfaces */
+  --raised: #192234;      /* hover / elevated surfaces */
+  --line: #243044;        /* borders and dividers */
+  --text: #F1F5F9;        /* headings, primary text */
+  --body: #E2E8F0;        /* body copy, tags, small mono links */
+  --muted: #94A3B8;       /* labels, notes, footer */
+  --accent: #38BDF8;      /* links, highlights, interactive */
+  --accent-2: #34D399;    /* secondary, used sparingly (checks, success) */
+  --on-accent: #06121C;   /* text on accent buttons */
 
   /* fonts */
   --mono: ui-monospace, "JetBrains Mono", "SF Mono", Consolas, "DejaVu Sans Mono", monospace;
@@ -53,12 +57,12 @@ html {
 
 body {
   margin: 0;
-  color: var(--muted);
+  color: var(--body);
   font-family: var(--sans);
   line-height: 1.6;
   background-color: var(--bg);
   background-image:
-    radial-gradient(900px 500px at 85% -10%, rgba(0, 229, 160, 0.14), transparent 60%),
+    radial-gradient(900px 500px at 85% -10%, rgba(56, 189, 248, 0.10), transparent 60%),
     linear-gradient(var(--line) 1px, transparent 1px),
     linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: auto, 44px 44px, 44px 44px;
@@ -75,7 +79,23 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -2;
-  background: linear-gradient(rgba(11, 15, 20, 0.82), rgba(11, 15, 20, 0.92));
+  background: linear-gradient(rgba(11, 15, 23, 0.86), rgba(11, 15, 23, 0.94));
+}
+
+a {
+  color: var(--accent);
+}
+
+/* visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+b {
+  color: var(--text);
 }
 
 
@@ -118,39 +138,59 @@ h1 span {
   font-size: 1.05rem;
 }
 
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 
 /* ---------- 5. Buttons ---------- */
 .btn {
   display: inline-block;
   padding: 12px 22px;
+  border: 1px solid var(--accent);
   border-radius: var(--radius-sm);
   background: var(--accent);
   color: var(--on-accent);
   font-weight: 700;
   text-decoration: none;
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s;
 }
 
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(0, 229, 160, 0.3);
+  box-shadow: 0 6px 24px rgba(56, 189, 248, 0.25);
+}
+
+.btn.ghost {
+  border-color: var(--line);
+  background: var(--panel);
+  color: var(--text);
+}
+
+.btn.ghost:hover {
+  border-color: var(--accent);
+  background: var(--raised);
+  box-shadow: none;
 }
 
 .more {
   display: block;
   margin: 22px auto 0;
   padding: 10px 22px;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--accent);
+  background: var(--panel);
+  color: var(--body);
   font-family: var(--mono);
   cursor: pointer;
 }
 
 .more:hover {
-  background: var(--accent);
-  color: var(--on-accent);
+  border-color: var(--accent);
+  background: var(--raised);
+  color: var(--text);
 }
 
 
@@ -160,7 +200,12 @@ section {
   padding: 26px 26px 22px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(18, 24, 32, 0.92);
+  background: rgba(18, 24, 38, 0.94);
+  scroll-margin-top: 20px;
+}
+
+section > p {
+  margin: 0 0 4px;
 }
 
 h2 {
@@ -170,18 +215,14 @@ h2 {
   font-size: 1.1rem;
 }
 
-h2::before {
-  content: "// ";
+h2 .sym {
   color: var(--accent);
 }
 
 .note {
   margin: 14px 0 0;
+  color: var(--muted);
   font-size: 0.9rem;
-}
-
-.note b {
-  color: var(--text);
 }
 
 
@@ -205,7 +246,7 @@ li:last-child {
 }
 
 /* "What I do" labels */
-li b {
+.skills li b {
   min-width: 78px;
   color: var(--accent);
   font-family: var(--mono);
@@ -221,8 +262,7 @@ ol li {
   counter-increment: step;
 }
 
-ol li::before {
-  content: "0" counter(step);
+ol li .num {
   min-width: 34px;
   color: var(--accent);
   font-family: var(--mono);
@@ -243,15 +283,15 @@ ol li::before {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: var(--bg);
-  color: var(--muted);
+  background: var(--panel);
+  color: var(--body);
   text-decoration: none;
-  transition: transform 0.15s, border-color 0.15s;
+  transition: transform 0.15s, border-color 0.15s, background-color 0.15s;
 }
 
 .card:hover {
-  transform: translateY(-3px);
   border-color: var(--accent);
+  background: var(--raised);
 }
 
 /* thumbnail area */
@@ -259,7 +299,7 @@ ol li::before {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #0e141b;
+  background: var(--bg);
 }
 
 .thumb img {
@@ -269,15 +309,9 @@ ol li::before {
   object-fit: cover;
 }
 
-/* placeholder tile used when a card has no image yet */
-.ph {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  color: var(--accent);
-  font-family: var(--mono);
-  background: radial-gradient(circle at 70% 20%, rgba(0, 229, 160, 0.2), transparent 60%);
+/* square logos/icons: show whole image instead of cropping */
+.thumb.logo img {
+  object-fit: contain;
 }
 
 .play {
@@ -290,8 +324,8 @@ ol li::before {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.65);
-  color: var(--accent);
+  background: rgba(11, 15, 23, 0.8);
+  color: var(--text);
   font-size: 0.8rem;
 }
 
@@ -326,17 +360,26 @@ ol li::before {
   padding: 2px 10px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  color: var(--accent);
+  background: var(--bg);
+  color: var(--body);
   font-family: var(--mono);
   font-size: 0.75rem;
 }
 
-.view {
+.view,
+.view-link {
   margin-top: auto;
   padding-top: 8px;
-  color: var(--accent);
+  color: var(--body);
   font-family: var(--mono);
   font-size: 0.85rem;
+  text-decoration: none;
+}
+
+/* keep the "→" text exactly as it is on hover (no color or position change) */
+.card:hover .view,
+.view-link:hover {
+  color: var(--body);
 }
 
 /* "Show more": cards with class "extra" stay hidden until the grid is open */
@@ -349,33 +392,395 @@ ol li::before {
 }
 
 
-/* ---------- 9. Pricing table ---------- */
-table {
+/* ---------- 9. Featured project (Realm of Ethania) ---------- */
+/* media slot: holds a thumbnail, logo or GIF; shows a framed placeholder until one is added */
+.media-ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  min-height: 160px;
+  margin: 10px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 600;
+  text-align: center;
+}
+
+.media-ph small {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.media-icon {
+  color: var(--accent);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.media .media-ph {
+  height: calc(100% - 20px);
+}
+
+/* metrics row */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 8px 0 2px;
+}
+
+.stats div {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.stats dt {
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stats dd {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.body .built {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+
+/* ---------- 9a. About me ---------- */
+.about {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 22px;
+  margin-top: 14px;
+  align-items: start;
+}
+
+.about-text p {
+  margin: 0 0 12px;
+}
+
+.about-text .about-close {
+  margin: 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+}
+
+.about-facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-facts li {
+  display: block;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.about-facts b {
+  display: block;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.about-facts span {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 700px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ---------- 9b. Showcase video player and studio list ---------- */
+.yt {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
-  border-collapse: collapse;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  cursor: pointer;
 }
 
-td {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
+.yt .play {
+  right: 50%;
+  bottom: 50%;
+  transform: translate(50%, 50%);
+  width: 52px;
+  height: 52px;
+  font-size: 1.1rem;
+  transition: background-color 0.15s, color 0.15s;
 }
 
-tr:last-child td {
-  border-bottom: 0;
+.yt:hover .play,
+.yt:focus-visible .play {
+  background: var(--accent);
+  color: var(--bg);
 }
 
-td:last-child {
+.yt:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.thumb iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.studio {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.studio > li {
+  display: block;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.studio-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+}
+
+.studio-head h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.role-chip {
+  padding: 2px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+.studio p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.dots {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dots li {
+  display: block;
+  position: relative;
+  padding: 3px 0 3px 18px;
+  font-size: 0.9rem;
+}
+
+.dots .ck {
+  position: absolute;
+  left: 4px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+
+/* ---------- 10. Clean code section ---------- */
+.code-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 18px;
+  margin: 16px 0 6px;
+  align-items: start;
+}
+
+.tree {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--body);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.tree .dir {
+  color: var(--accent);
+}
+
+.tree .dim {
+  color: var(--muted);
+}
+
+.checks li {
+  display: block;
+  position: relative;
+  padding: 7px 0 7px 24px;
+  font-size: 0.92rem;
+}
+
+.checks .ck {
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+.view-link {
+  display: inline-block;
+  margin-top: 10px;
+}
+
+
+/* ---------- 11. Pricing tiers ---------- */
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.tier {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.tier:hover {
+  border-color: var(--accent);
+  background: var(--raised);
+}
+
+.tier-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.tier h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.price {
   color: var(--accent);
   font-family: var(--mono);
   font-weight: 700;
-  text-align: right;
+  white-space: nowrap;
+}
+
+.tier p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.robux {
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent-2);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--panel);
 }
 
 
-/* ---------- 10. Contact links ---------- */
+/* ---------- 12. Contact ---------- */
+.discord {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
 .handle {
   color: var(--text);
   font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.copy {
+  padding: 7px 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.copy:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.copy.done {
+  border-color: var(--accent-2);
+  background: var(--accent-2);
+  color: var(--on-accent);
+}
+
+.copy-status {
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .links {
@@ -389,7 +794,8 @@ td:last-child {
   padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  color: var(--text);
+  background: var(--panel);
+  color: var(--body);
   font-family: var(--mono);
   font-size: 0.9rem;
   text-decoration: none;
@@ -397,28 +803,29 @@ td:last-child {
 
 .links a:hover {
   border-color: var(--accent);
+  background: var(--raised);
   color: var(--accent);
 }
 
 
-/* ---------- 11. Footer ---------- */
+/* ---------- 13. Footer ---------- */
 footer {
   margin-top: 34px;
-  color: var(--faint);
+  color: var(--muted);
   font-family: var(--mono);
   font-size: 0.85rem;
   text-align: center;
 }
 
 
-/* ---------- 12. Background canvas ---------- */
+/* ---------- 14. Background canvas ---------- */
 .motion {
   margin-top: 10px;
   padding: 6px 12px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--faint);
+  color: var(--muted);
   font-family: var(--mono);
   font-size: 0.8rem;
   cursor: pointer;
@@ -439,7 +846,7 @@ footer {
 }
 
 
-/* ---------- 13. Responsive ---------- */
+/* ---------- 15. Responsive ---------- */
 
 /* tablets and small laptops */
 @media (max-width: 900px) {
@@ -462,6 +869,7 @@ footer {
 
   .grid .card:only-child .thumb {
     width: 44%;
+    flex-shrink: 0;
     aspect-ratio: auto;
     min-height: 190px;
   }
@@ -469,7 +877,9 @@ footer {
 
 /* large phones and small tablets: one-column cards */
 @media (max-width: 600px) {
-  .grid {
+  .grid,
+  .tiers,
+  .code-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -495,13 +905,18 @@ footer {
   }
 
   /* full-width, thumb-friendly buttons */
+  .cta {
+    flex-direction: column;
+  }
+
   .btn {
     display: block;
     padding: 14px 22px;
     text-align: center;
   }
 
-  .more {
+  .more,
+  .copy {
     min-height: 44px;
   }
 
@@ -509,9 +924,14 @@ footer {
     padding: 20px 18px;
   }
 
-  li {
+  .skills li,
+  ol li {
     flex-direction: column;
     gap: 2px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   /* contact buttons share the row and are easy to tap */
@@ -521,16 +941,16 @@ footer {
     padding: 12px 14px;
     text-align: center;
   }
-
-  td {
-    padding: 12px 0;
-  }
 }
 
 /* very small phones */
 @media (max-width: 360px) {
   .links a {
     flex-basis: 100%;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -541,7 +961,14 @@ footer {
   }
 
   .btn,
-  .card {
+  .card,
+  .tier,
+  .copy {
     transition: none;
+  }
+
+  .btn:hover,
+  .card:hover {
+    transform: none;
   }
 }
