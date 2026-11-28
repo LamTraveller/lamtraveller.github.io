@@ -172,14 +172,14 @@ document.querySelectorAll(".more").forEach(function (btn) {
 
 
 /* ---------- 4. Showcase videos play in the page ---------- */
-// The thumbnail is a button; clicking it swaps in a YouTube player (privacy-friendly
-// youtube-nocookie domain), so visitors stay on the site and the iframe loads only on demand.
+// The thumbnail is a button; clicking it swaps in a YouTube player (standard youtube.com embed,
+// so YouTube sees the visitor's own sign-in), and the iframe loads only on demand.
 document.querySelectorAll(".yt").forEach(function (btn) {
   btn.addEventListener("click", function () {
     var id = btn.getAttribute("data-video");
     if (!id) return;
     var frame = document.createElement("iframe");
-    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
+    frame.src = "https://www.youtube.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
     frame.title = btn.getAttribute("data-title") || "Video";
     frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     frame.allowFullscreen = true;
