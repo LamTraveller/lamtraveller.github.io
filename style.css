@@ -247,7 +247,7 @@ li:last-child {
 
 /* "What I do" labels */
 .skills li b {
-  min-width: 78px;
+  min-width: 190px;
   color: var(--accent);
   font-family: var(--mono);
   font-weight: 600;
