@@ -5,271 +5,305 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lamcellari · Roblox Scripter</title>
 <meta name="description" content="Roblox scripter and Computer Science student. Luau, Python and Discord bots: gameplay systems, debugging existing codebases and performance troubleshooting.">
-<meta name="theme-color" content="#0B0F17">
+<meta name="theme-color" content="#1E1F22">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20">
+<script>if (window.matchMedia && matchMedia("(min-width: 901px)").matches) document.documentElement.classList.add("js-tabs");</script>
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
-<div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <h1><span>&gt;</span> lamcellari</h1>
-  <p class="role">Roblox Scripter · Luau &amp; Python</p>
-  <p class="tag">Gameplay systems, DataStores, bug fixing and Discord bots.</p>
-  <p class="status"><span class="dot" aria-hidden="true"></span>Open for commissions</p>
-  <div class="cta">
-    <a class="btn" href="https://discordapp.com/users/347290350395588608">Hire me on Discord</a>
-    <a class="btn ghost" href="#projects">View projects</a>
-  </div>
-</header>
+<div class="studio">
 
-<section id="about">
-  <h2><span class="sym">// </span>About me</h2>
-  <div class="about">
-    <div class="about-text">
-      <p>I'm a Computer Science student, and most of my Roblox work is on games that already have a codebase: taking over existing systems, reading them, and making them more reliable.</p>
-      <p>I prefer to understand why something breaks rather than patch the symptom, and I write modular code that other developers can read and extend after handoff.</p>
+  <!-- Title bar: always visible -->
+  <header class="titlebar">
+    <div class="brand">
+      <img src="favicon.svg" alt="" width="22" height="22">
+      <h1>lamcellari</h1>
+      <p class="brand-role">Roblox scripter, Luau and Python</p>
     </div>
-    <ul class="about-facts" aria-label="Quick facts">
-      <li><b>Studying</b> <span>Computer Science</span></li>
-      <li><b>Main language</b> <span>Luau</span></li>
-      <li><b>Also</b> <span>Python, Discord bots</span></li>
-      <li><b>Focus</b> <span>Systems, debugging, performance</span></li>
-    </ul>
-  </div>
-</section>
+    <div class="titlebar-actions">
+      <p class="status"><span class="status-dot" aria-hidden="true"></span>Open for commissions</p>
+      <a class="btn" href="https://discordapp.com/users/347290350395588608">Hire me on Discord</a>
+    </div>
+  </header>
 
-<section>
-  <h2><span class="sym">// </span>What I do</h2>
-  <ul class="skills">
-    <li><b>Script Repair</b> <span>Debugging, repairing, and completing broken or AI-generated scripts. Scope is agreed in the quote; some scripts are better rebuilt than patched.</span></li>
-    <li><b>Data Systems</b> <span>DataStores and saving/loading systems.</span></li>
-    <li><b>Combat Systems</b> <span>Projectile, weapon, and combat mechanics.</span></li>
-    <li><b>Gameplay &amp; Admin</b> <span>Currency, shops, ranges, Cmdr admin commands, Discord bots and webhooks.</span></li>
-  </ul>
-</section>
+  <!-- Left column: Explorer + Properties -->
+  <aside class="side">
+    <nav class="pane explorer" aria-label="Sections">
+      <h2 class="pane-title">Explorer</h2>
+      <ul class="tree" role="list">
+        <li><a class="node" href="#overview" data-panel="overview"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7l3 3v9H3z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8h5M5.5 10.5h3.5" stroke="currentColor" stroke-width="1.3"/></svg>Overview</a></li>
+        <li>
+          <a class="node" href="#work" data-panel="work"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4.5h5l1.5 1.5h6.5v7.5h-13z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Work</a>
+          <ul class="tree sub" role="list">
+            <li><a class="node child" href="#island" data-panel="work" data-target="island">Island of Redius</a></li>
+            <li><a class="node child" href="#zo" data-panel="work" data-target="zo">ZO Legacy</a></li>
+            <li><a class="node child" href="#citramaria" data-panel="work" data-target="citramaria">Citramaria</a></li>
+          </ul>
+        </li>
+        <li><a class="node" href="#showcase" data-panel="showcase"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6.5 6v4l3.5-2z" fill="currentColor"/></svg>Showcase</a></li>
+        <li><a class="node" href="#code" data-panel="code"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Code</a></li>
+        <li><a class="node" href="#pricing" data-panel="pricing"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5V2.5h6l6 6-6 6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="5" cy="5.5" r="1.1" fill="currentColor"/></svg>Pricing</a></li>
+        <li><a class="node" href="#contact" data-panel="contact"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12v8H6l-3 2.5v-2.5H2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Contact</a></li>
+      </ul>
+    </nav>
 
-<section id="projects">
-  <h2><span class="sym">// </span>Projects</h2>
-  <p>Larger projects I have worked on. Each card says what my role was and what I personally implemented.</p>
-  <div class="grid">
+    <section class="pane properties" aria-labelledby="props-title">
+      <h2 class="pane-title" id="props-title">Properties</h2>
+      <dl class="props">
+        <div><dt>Role</dt><dd>Roblox scripter</dd></div>
+        <div><dt>Languages</dt><dd>Luau, Python</dd></div>
+        <div><dt>Focus</dt><dd>Systems, debugging, performance</dd></div>
+        <div><dt>Studying</dt><dd>Computer Science</dd></div>
+        <div><dt>Tools</dt><dd>Rojo, Git, MicroProfiler</dd></div>
+        <div><dt>Timezone</dt><dd>GMT+2</dd></div>
+        <div><dt>Replies</dt><dd>Within 24 hours</dd></div>
+      </dl>
+    </section>
+  </aside>
 
-    <!-- To add a project: copy one <article class="card"> block and edit it.
-         Optional extras go in the .proj-links row, and ONLY add them when they are real:
-           demo video:  <a class="view" href="https://www.youtube.com/watch?v=VIDEO_ID" target="_blank" rel="noopener">Watch demo &rarr;</a>
-           GitHub repo: <a class="view" href="https://github.com/LamTraveller/REPO" target="_blank" rel="noopener">Source on GitHub &rarr;</a>
-         Never link private repositories or confidential material.
-         To hide a card behind "Show more", use class="card extra".
-         Thumbnails live in img/ (saved from the Roblox thumbnails API). -->
+  <!-- Main editor area -->
+  <main class="editor" id="main" tabindex="-1">
+    <div class="tabbar" aria-hidden="true"><span class="tab" id="tab-label">Overview</span></div>
 
-    <article class="card feature">
-      <div class="thumb"><img src="img/ethania.png" alt="Island of Redius screenshot" loading="lazy"></div>
-      <div class="body">
-        <h3>Island of Redius</h3>
-        <p class="meta"><span class="role-chip">Sole Scripter</span> <span class="meta-note">2+ years · private</span></p>
-        <p>A medieval combat game from the Realm of Ethania group, with swords, shields, bows and animated combat. I was its only scripter for over two years, taking over the existing codebase after the previous scripter left. The game is now private, so I can show it on a call or through the demos below.</p>
-        <h4>What I implemented</h4>
-        <ul class="dots">
-          <li><span class="ck">›</span>Rebuilt and optimized many existing systems</li>
-          <li><span class="ck">›</span>Found and fixed a freeze on sword equip using the MicroProfiler</li>
-          <li><span class="ck">›</span>Ranged weapon system, plus special tools built on top of it</li>
-          <li><span class="ck">›</span>Ragdolls</li>
-          <li><span class="ck">›</span>Maintenance and updates for the whole project</li>
-        </ul>
-        <p class="built"><b>Technologies:</b> Roblox, Luau, Rojo</p>
-        <p class="meta-note">Group: <a href="https://www.roblox.com/communities/6723054/Realm-of-Ethania" target="_blank" rel="noopener">Realm of Ethania</a></p>
-        <div class="proj-links"><a class="view" href="#showcase">Watch the demos &rarr;</a></div>
-      </div>
-    </article>
+    <div class="panels">
 
-    <article class="card">
-      <div class="thumb"><img src="img/zo-legacy.png" alt="ZO Legacy screenshot" loading="lazy"></div>
-      <div class="body">
-        <h3>ZO Legacy</h3>
-        <p class="meta"><span class="role-chip">Scripter</span> <span class="meta-note">since Aug 2026</span></p>
-        <p>One of the game's two scripters. I work inside an established codebase written by other developers: tracing bugs through systems I didn't write, and adding features without breaking what's already live.</p>
-        <h4>What I built and fixed</h4>
-        <ul class="dots">
-          <li><span class="ck">›</span>Halloween pumpkin event with respawn timers and currency rewards</li>
-          <li><span class="ck">›</span>Fixed delayed mobile controls</li>
-          <li><span class="ck">›</span>Ongoing features, maintenance and troubleshooting for live updates</li>
-        </ul>
-        <p class="meta-note">Part of <a href="https://www.roblox.com/communities/32788046/SEIKA#!/about" target="_blank" rel="noopener">SEIKA</a>.</p>
-        <p class="built"><b>Technologies:</b> Roblox, Luau</p>
-        <div class="proj-links"><a class="view" href="https://www.roblox.com/games/14997072069/ZO-LEGACY" target="_blank" rel="noopener">View on Roblox &rarr;</a></div>
-      </div>
-    </article>
+      <section class="panel is-open" id="overview" aria-labelledby="overview-title">
+        <div class="overview">
+          <div class="intro">
+            <h2 id="overview-title">I work on Roblox games that already have a codebase.</h2>
+            <p>Most of my work is taking over existing systems, reading them, and making them more reliable. I'd rather understand why something breaks than patch the symptom, and I write modular code that other developers can read and extend after handoff.</p>
+            <p>I'm a Computer Science student. My main language is Luau, and I also write Python and Discord bots.</p>
+            <div class="intro-actions">
+              <a class="btn" href="https://discordapp.com/users/347290350395588608">Hire me on Discord</a>
+              <a class="btn quiet" href="#work" data-panel="work">See my work</a>
+            </div>
+          </div>
+          <div class="services">
+            <h3>What I do</h3>
+            <dl>
+              <div><dt>Script repair</dt><dd>Debugging, repairing and completing broken or AI-generated scripts. Some scripts are better rebuilt than patched, and I'll tell you which.</dd></div>
+              <div><dt>Data systems</dt><dd>DataStores and saving and loading systems.</dd></div>
+              <div><dt>Combat systems</dt><dd>Projectile, weapon and combat mechanics.</dd></div>
+              <div><dt>Gameplay and admin</dt><dd>Currency, shops, ranges, Cmdr admin commands, Discord bots and webhooks.</dd></div>
+            </dl>
+          </div>
+          <nav class="strip" aria-label="Projects">
+            <a href="#island" data-panel="work" data-target="island"><img src="img/ethania.png" alt="" loading="lazy"><span>Island of Redius</span></a>
+            <a href="#zo" data-panel="work" data-target="zo"><img src="img/zo-legacy.png" alt="" loading="lazy"><span>ZO Legacy</span></a>
+            <a href="#citramaria" data-panel="work" data-target="citramaria"><img src="img/citramaria.png" alt="" loading="lazy"><span>Citramaria</span></a>
+          </nav>
+        </div>
+      </section>
 
-    <article class="card">
-      <div class="thumb"><img src="img/citramaria.png" alt="Citramaria screenshot" loading="lazy"></div>
-      <div class="body">
-        <h3>Citramaria</h3>
-        <p class="meta"><span class="role-chip">Development Contributor</span></p>
-        <p>I contributed to a replacement framework for an existing Roblox game, working alongside its primary developer.</p>
-        <h4>What I implemented</h4>
-        <ul class="dots">
-          <li><span class="ck">›</span>An oxygen system</li>
-          <li><span class="ck">›</span>A DataStore system</li>
-          <li><span class="ck">›</span>A memory manager using MemoryStoreService, to cut down DataStore writes</li>
-          <li><span class="ck">›</span>Found a GUI lagging players using the MicroProfiler</li>
-          <li><span class="ck">›</span>Maintained the inventory and other framework components</li>
-        </ul>
-        <p class="meta-note">Archived project</p>
-        <p class="meta-note">Group: <a href="https://www.roblox.com/communities/4423955/Citramaria" target="_blank" rel="noopener">Citramaria</a></p>
-        <p class="built"><b>Technologies:</b> Roblox, Luau</p>
-        <div class="proj-links"><a class="view" href="https://www.roblox.com/games/2355335802/Lands-of-Citramaria" target="_blank" rel="noopener">View on Roblox &rarr;</a></div>
-      </div>
-    </article>
+      <section class="panel" id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Work</h2>
+        <p class="lede">Games I've worked on, with my role and what I personally built.</p>
+        <div class="projects">
 
-  </div>
-  <button class="more" type="button">Show more</button>
-</section>
+          <!-- To add a project: copy one <article class="project"> block and edit it.
+               Only link real things. Never link private repositories or confidential material.
+               Thumbnails live in img/. -->
 
-<!-- VOUCHES: remove the comment markers around this section once you have a real quote.
-     Only use the person's exact words and only with their permission.
-<section id="vouches">
-  <h2><span class="sym">// </span>What people say</h2>
-  <div class="vouches">
-    <blockquote class="vouch">
-      <p>"Their quote goes here, in their own words."</p>
-      <footer>Name · Founder, ZO Legacy</footer>
-    </blockquote>
-  </div>
-</section>
--->
+          <article class="project" id="island">
+            <img class="shot" src="img/ethania.png" alt="Island of Redius, a medieval town on a hill" loading="lazy">
+            <div class="project-body">
+              <h3>Island of Redius</h3>
+              <p class="role"><span class="chip">Sole scripter</span> 2+ years, game now private</p>
+              <p>A medieval combat game from the <a href="https://www.roblox.com/communities/6723054/Realm-of-Ethania" target="_blank" rel="noopener">Realm of Ethania</a> group, with swords, shields, bows and animated combat. I was its only scripter for over two years, taking over the existing codebase after the previous scripter left.</p>
+              <ul class="built">
+                <li>Rebuilt and optimized many existing systems</li>
+                <li>Ranged weapon system, plus special tools built on top of it</li>
+                <li>Ragdolls</li>
+                <li>Maintenance and updates for the whole project</li>
+              </ul>
+              <p class="tech">Roblox, Luau, Rojo</p>
+              <a class="link" href="#showcase" data-panel="showcase">Watch the demos</a>
+            </div>
+          </article>
 
-<section id="showcase">
-  <h2><span class="sym">// </span>Showcase</h2>
-  <p>Short demos of individual systems I built for Island of Redius. Press play to watch them right here.</p>
-  <div class="grid">
+          <article class="project" id="zo">
+            <img class="shot" src="img/zo-legacy.png" alt="ZO Legacy logo above a rocky landscape" loading="lazy">
+            <div class="project-body">
+              <h3>ZO Legacy</h3>
+              <p class="role"><span class="chip">Scripter</span> since August 2026</p>
+              <p>One of the game's two scripters, part of <a href="https://www.roblox.com/communities/32788046/SEIKA#!/about" target="_blank" rel="noopener">SEIKA</a>. I work inside an established codebase written by other developers: tracing bugs through systems I didn't write, and adding features without breaking what's already live.</p>
+              <ul class="built">
+                <li>Halloween pumpkin event with respawn timers and currency rewards</li>
+                <li>Ongoing features, maintenance and troubleshooting for live updates</li>
+              </ul>
+              <p class="tech">Roblox, Luau</p>
+              <a class="link" href="https://www.roblox.com/games/14997072069/ZO-LEGACY" target="_blank" rel="noopener">View on Roblox</a>
+            </div>
+          </article>
 
-    <!-- To add a showcase: copy one <article class="card"> block and change data-video (the YouTube VIDEO_ID),
-         the image URL (https://img.youtube.com/vi/VIDEO_ID/hqdefault.jpg), title and text. -->
+          <article class="project" id="citramaria">
+            <img class="shot" src="img/citramaria.png" alt="Lands of Citramaria title art with a knight in snow" loading="lazy">
+            <div class="project-body">
+              <h3>Citramaria</h3>
+              <p class="role"><span class="chip">Scripter</span> archived</p>
+              <p>I worked with the lead developer on a replacement framework for an existing game in the <a href="https://www.roblox.com/communities/4423955/Citramaria" target="_blank" rel="noopener">Citramaria</a> group. He built the core systems; I built the ranged system and handled data, debugging and optimization.</p>
+              <ul class="built">
+                <li>The ranged system, which later powered special tools such as a fishing rod</li>
+                <li>A DataStore system using ProfileStore</li>
+                <li>A memory manager using MemoryStoreService, to cut down DataStore writes</li>
+                <li>An oxygen system</li>
+                <li>Debugging, logic bug fixes and optimization across the framework</li>
+              </ul>
+              <p class="tech">Roblox, Luau</p>
+              <a class="link" href="https://www.roblox.com/games/2355335802/Lands-of-Citramaria" target="_blank" rel="noopener">View on Roblox</a>
+            </div>
+          </article>
 
-    <article class="card">
-      <div class="thumb">
-        <button class="yt" type="button" data-video="ixNmyHKvdNQ" data-title="Grappling Hook" aria-label="Play video: Grappling Hook">
-          <img src="https://img.youtube.com/vi/ixNmyHKvdNQ/hqdefault.jpg" alt="" loading="lazy">
-          <span class="play" aria-hidden="true">&#9654;</span>
-        </button>
-      </div>
-      <div class="body">
-        <h3>Grappling Hook</h3>
-        <p>Prototype tool built on top of my custom ranged system.</p>
-        <div class="tags"><span>Luau</span><span>Ranged</span></div>
-        <a class="view" href="https://www.youtube.com/watch?v=ixNmyHKvdNQ" target="_blank" rel="noopener">Open on YouTube &rarr;</a>
-      </div>
-    </article>
+        </div>
+      </section>
 
-    <article class="card">
-      <div class="thumb">
-        <button class="yt" type="button" data-video="_PP2iV3q9RI" data-title="Pilum" aria-label="Play video: Pilum">
-          <img src="https://img.youtube.com/vi/_PP2iV3q9RI/hqdefault.jpg" alt="" loading="lazy">
-          <span class="play" aria-hidden="true">&#9654;</span>
-        </button>
-      </div>
-      <div class="body">
-        <h3>Pilum</h3>
-        <p>A faction-specific projectile that destroys shields on hit.</p>
-        <div class="tags"><span>Luau</span><span>Combat</span></div>
-        <a class="view" href="https://www.youtube.com/watch?v=_PP2iV3q9RI" target="_blank" rel="noopener">Open on YouTube &rarr;</a>
-      </div>
-    </article>
+      <section class="panel" id="showcase" aria-labelledby="showcase-title">
+        <h2 id="showcase-title">Showcase</h2>
+        <p class="lede">Short demos of systems I built for Island of Redius. Press play to watch them here.</p>
+        <div class="videos">
 
-  </div>
-  <button class="more" type="button">Show more</button>
-</section>
+          <!-- To add a video: copy one <figure class="video"> block and change data-video (the YouTube ID),
+               the thumbnail URL (https://img.youtube.com/vi/VIDEO_ID/hqdefault.jpg), title and caption. -->
 
-<section id="code">
-  <h2><span class="sym">// </span>Clean, modular code</h2>
-  <p>Most of my work is in closed games, so here is a public example: <b>DataService</b>, a small ProfileStore wrapper I wrote for player data. It is built with <b>Rojo</b> and <b>Git</b>, like my client work when the project allows it.</p>
+          <figure class="video">
+            <div class="frame">
+              <button class="yt" type="button" data-video="ixNmyHKvdNQ" data-title="Grappling Hook" aria-label="Play video: Grappling Hook">
+                <img src="https://img.youtube.com/vi/ixNmyHKvdNQ/hqdefault.jpg" alt="" loading="lazy">
+                <span class="play" aria-hidden="true"></span>
+              </button>
+            </div>
+            <figcaption>
+              <h3>Grappling Hook</h3>
+              <p>A prototype tool built on top of my ranged system.</p>
+              <a class="link" href="https://www.youtube.com/watch?v=ixNmyHKvdNQ" target="_blank" rel="noopener">Open on YouTube</a>
+            </figcaption>
+          </figure>
 
-  <div class="code-grid">
-    <pre class="tree" aria-label="DataService repository structure"><code><span class="dir">dataservice/</span>
-├─ <span class="dir">src/</span>
-│  ├─ <span class="dir">DataService/</span>
+          <figure class="video">
+            <div class="frame">
+              <button class="yt" type="button" data-video="_PP2iV3q9RI" data-title="Pilum" aria-label="Play video: Pilum">
+                <img src="https://img.youtube.com/vi/_PP2iV3q9RI/hqdefault.jpg" alt="" loading="lazy">
+                <span class="play" aria-hidden="true"></span>
+              </button>
+            </div>
+            <figcaption>
+              <h3>Pilum</h3>
+              <p>A faction-specific projectile that destroys shields on hit.</p>
+              <a class="link" href="https://www.youtube.com/watch?v=_PP2iV3q9RI" target="_blank" rel="noopener">Open on YouTube</a>
+            </figcaption>
+          </figure>
+
+        </div>
+      </section>
+
+      <section class="panel" id="code" aria-labelledby="code-title">
+        <h2 id="code-title">Code</h2>
+        <p class="lede">Most of my work is in closed games, so here's a public example: DataService, a small ProfileStore wrapper I wrote for player data, built with Rojo and Git.</p>
+        <div class="code-split">
+          <pre class="tree-view" aria-label="DataService repository structure"><code><span class="d">dataservice/</span>
+├─ <span class="d">src/</span>
+│  ├─ <span class="d">DataService/</span>
 │  │  ├─ init.luau
 │  │  ├─ ProfileTemplate.luau
 │  │  └─ Signal.luau
-│  └─ <span class="dir">Example/</span>
+│  └─ <span class="d">Example/</span>
 │     └─ Leaderstats.server.luau
 ├─ README.md
-<span class="dim">default.project.json</span></code></pre>
+└─ default.project.json</code></pre>
+          <div>
+            <ul class="checks">
+              <li>Session locking through ProfileStore, so two servers never overwrite the same save</li>
+              <li>Validated writes: unknown keys or wrong types are refused instead of saved</li>
+              <li>A Changed signal keeps UI and leaderstats in sync</li>
+              <li>Uses a mock store in Studio, so testing never touches real player data</li>
+            </ul>
+            <a class="btn quiet" href="https://github.com/LamTraveller/dataservice" target="_blank" rel="noopener">DataService on GitHub</a>
+          </div>
+        </div>
+      </section>
 
-    <ul class="checks">
-      <li><span class="ck">✓</span>Session locking through ProfileStore, so two servers never overwrite the same save</li>
-      <li><span class="ck">✓</span>Validated writes: unknown keys or wrong types are refused instead of saved</li>
-      <li><span class="ck">✓</span>A Changed signal keeps UI and leaderstats in sync</li>
-      <li><span class="ck">✓</span>Uses a mock store in Studio, so testing never touches real player data</li>
-    </ul>
-  </div>
+      <section class="panel" id="pricing" aria-labelledby="pricing-title">
+        <h2 id="pricing-title">Pricing</h2>
+        <div class="tiers">
+          <div class="tier"><h3>Bug fix</h3><p class="price">from €15</p><p>One reproducible issue in one system. Larger investigations or several unrelated fixes may change the price.</p></div>
+          <div class="tier"><h3>Script repair</h3><p class="price">Quoted after review</p><p>Debugging, repairing and completing existing or AI-generated scripts. If patching is impractical, I may recommend a rebuild.</p></div>
+          <div class="tier"><h3>Small system</h3><p class="price">from €25</p><p>One self-contained feature, such as leaderstats, a simple shop, daily rewards or a Discord webhook.</p></div>
+          <div class="tier"><h3>Medium system</h3><p class="price">from €60</p><p>Individually scoped features such as projectile, round or inventory systems. The final price depends on complexity.</p></div>
+        </div>
 
-  <a class="view-link" href="https://github.com/LamTraveller/dataservice" target="_blank" rel="noopener">DataService on GitHub &rarr;</a>
-</section>
+        <div class="terms">
+          <div>
+            <h3>How hiring works</h3>
+            <ol class="steps">
+              <li>Message me on Discord with what you need, your budget and any deadline.</li>
+              <li>I reply within 24 hours with a fixed quote and timeline.</li>
+              <li>You pay 50% upfront or by milestone. Full refund if I can't deliver the agreed scope.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Scope and payment</h3>
+            <p>Starting prices cover the examples described. Requirements and the state of the existing code can change the quote.</p>
+            <p>Small and medium systems include one revision round within the agreed requirements. New features or changed requirements are priced separately.</p>
+            <!-- ROBUX TERMS: to show fixed Robux prices, add them to each tier's price line. -->
+            <p>PayPal (EUR) preferred. Robux accepted, converted from the euro price at the DevEx rate, with Roblox's cut added on top so the quote stays the same.</p>
+          </div>
+        </div>
+      </section>
 
-<section id="pricing">
-  <h2><span class="sym">// </span>Pricing</h2>
-  <div class="tiers">
-    <div class="tier">
-      <div class="tier-head"><h3>Bug fix</h3><span class="price">from €15</span></div>
-      <p>One reproducible issue in one system. Larger investigations or multiple unrelated fixes may affect the final price.</p>
+      <section class="panel" id="contact" aria-labelledby="contact-title">
+        <div class="contact">
+          <h2 id="contact-title">Message me on Discord</h2>
+          <p class="lede">It's the fastest way to reach me, and I reply within 24 hours.</p>
+          <ol class="steps">
+            <li>Copy my handle and add me as a friend.</li>
+            <li>Tell me what you need, your budget and any deadline.</li>
+            <li>I'll reply with a fixed quote and timeline.</li>
+          </ol>
+          <div class="discord">
+            <span class="handle">lamtrav</span>
+            <button class="btn" id="copy-discord" type="button" data-copy="lamtrav">Copy Discord handle</button>
+            <a class="btn quiet" href="https://discordapp.com/users/347290350395588608">Open my Discord profile</a>
+          </div>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          <ul class="links" role="list">
+            <li><a href="https://github.com/LamTraveller">GitHub</a></li>
+            <li><a href="https://x.com/lamcellari2">X</a></li>
+            <li><a href="https://www.roblox.com/users/93579328/profile">Roblox</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- VOUCHES: when you have a real quote, add a panel like this, plus an Explorer entry and an Output line.
+           Only use the person's exact words, with their permission.
+      <section class="panel" id="vouches" aria-labelledby="vouches-title">
+        <h2 id="vouches-title">Vouches</h2>
+        <blockquote class="vouch"><p>"Their words here."</p><footer>Name, Founder of ZO Legacy</footer></blockquote>
+      </section>
+      -->
+
     </div>
-    <div class="tier">
-      <div class="tier-head"><h3>Script repair</h3><span class="price">Quoted after review</span></div>
-      <p>Debugging, repairing and completing existing or AI-generated scripts. If patching is impractical, I may recommend rebuilding the script.</p>
+  </main>
+
+  <!-- Output: real debugging wins, written like Studio's output window -->
+  <section class="output" aria-labelledby="output-title">
+    <div class="output-head">
+      <h2 class="pane-title" id="output-title">Output</h2>
+      <button class="output-toggle" type="button" aria-expanded="true" aria-controls="output-log">Hide</button>
     </div>
-    <div class="tier">
-      <div class="tier-head"><h3>Small system</h3><span class="price">from €25</span></div>
-      <p>One self-contained feature, such as leaderstats, a simple shop, daily rewards or a straightforward Discord webhook integration.</p>
-    </div>
-    <div class="tier">
-      <div class="tier-head"><h3>Medium system</h3><span class="price">from €60</span></div>
-      <p>Individually scoped features such as projectile systems, round systems or inventory systems. The final price depends on the complexity and requirements.</p>
-    </div>
-  </div>
+    <ol class="log" id="output-log">
+      <li class="ok"><span class="msg">Found and fixed a freeze on sword equip using the MicroProfiler</span><span class="src">Island of Redius</span></li>
+      <li class="ok"><span class="msg">Found a GUI lagging players using the MicroProfiler</span><span class="src">Citramaria</span></li>
+      <li class="ok"><span class="msg">Fixed delayed mobile controls</span><span class="src">ZO Legacy</span></li>
+      <li class="info"><span class="msg">Open for commissions. Message lamtrav on Discord for a quote within 24 hours.</span><span class="src">lamcellari</span></li>
+    </ol>
+  </section>
 
-  <p class="note"><b>Scope and revisions</b></p>
-  <p class="note">Starting prices cover only the examples and scope described. Requirements, complexity and existing codebase conditions may affect the final quote.</p>
-  <p class="note">One revision round is included for small systems and medium systems. Revisions must stay within the originally agreed requirements. New features, changed requirements and additional work are priced separately.</p>
-  <p class="note">A fixed quote is agreed upon before work begins.</p>
-  <p class="note"><b>Payment:</b> PayPal (EUR) preferred.</p>
-  <!-- ROBUX TERMS: to show fixed Robux prices, add them to each tier, e.g. <span class="price">from €15 · ~X R$</span> -->
-  <p class="note robux"><b>Robux accepted:</b> converted from the euro price at the DevEx rate, with Roblox's cut added on top so the quote stays the same.</p>
-</section>
-
-<section>
-  <h2><span class="sym">// </span>How it works</h2>
-  <ol>
-    <li><span class="num">01</span>Message me on Discord with what you need, your budget and any deadline.</li>
-    <li><span class="num">02</span>I reply within 24 hours with a quote and timeline.</li>
-    <li><span class="num">03</span>50% upfront or by milestone. Full refund if I can't deliver the agreed scope.</li>
-  </ol>
-</section>
-
-<section id="contact">
-  <h2><span class="sym">// </span>Contact</h2>
-  <p>Fastest reply on Discord, where I go by lamtrav.</p>
-  <div class="discord">
-    <span class="handle">@lamtrav</span>
-    <button class="copy" id="copy-discord" type="button" data-copy="lamtrav">Copy handle</button>
-    <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
-  </div>
-  <div class="links">
-    <a href="https://discordapp.com/users/347290350395588608">Discord</a>
-    <a href="https://github.com/LamTraveller">GitHub</a>
-    <a href="https://x.com/lamcellari2">X</a>
-    <a href="https://www.roblox.com/users/93579328/profile">Roblox</a>
-  </div>
-</section>
-
-<footer>
-  <div>GMT+2 · replies within 24h</div>
-  <button class="motion" id="motion" type="button"></button>
-</footer>
 </div>
-<script src="script.js?v=5" defer></script>
+<script src="script.js?v=20" defer></script>
 </body>
 </html>

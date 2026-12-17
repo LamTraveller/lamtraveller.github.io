@@ -1,179 +1,121 @@
 /* ==========================================================
    Lamcellari · Portfolio script
-     1. Animated network background (canvas)
-     2. "Show more" toggles
-     3. Copy Discord handle
-     4. Showcase videos play in the page
+     1. Explorer: open one section at a time on wide screens
+     2. Output panel: hide and show
+     3. Showcase videos play in the page
+     4. Copy Discord handle
    ========================================================== */
 
 
-/* ---------- 1. Animated network background ---------- */
+/* ---------- 1. Explorer ---------- */
 (function () {
-  var canvas = document.getElementById("bg");
-  if (!canvas || !canvas.getContext) return;
+  var wide = window.matchMedia("(min-width: 901px)");
+  var root = document.documentElement;
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+  var nodes = Array.prototype.slice.call(document.querySelectorAll(".node"));
+  var tabLabel = document.getElementById("tab-label");
+  var scroller = document.querySelector(".panels");
+  var ids = panels.map(function (p) { return p.id; });
+  var current = "overview";
 
-  var ctx = canvas.getContext("2d");
-  var toggleBtn = document.getElementById("motion");
-
-  // animation is on by default; a visitor can pause it with the footer button
-  // and that choice is remembered in their browser
-  var animate = true;
-  try {
-    if (localStorage.getItem("bgMotion") === "off") animate = false;
-  } catch (e) { /* storage unavailable: ignore */ }
-
-  var RGB = "56, 189, 248";         // accent color (#38BDF8)
-  var w = 0, h = 0, dpr = 1;
-  var nodes = [];
-  var linkDist = 140;
-  var rafId = null;
-  var lastTime = 0;
-  var resizeTimer = null;
-
-  function makeNode() {
-    var angle = Math.random() * Math.PI * 2;
-    var speed = 0.12 + Math.random() * 0.18;   // pixels per frame at 60fps
-    return {
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed
-    };
+  // The tab shows the section's name from the Explorer
+  function titleOf(id) {
+    var n = document.querySelector('.node:not(.child)[data-panel="' + id + '"]');
+    return n ? n.textContent.trim() : id;
   }
 
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth;
-    h = window.innerHeight;
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    // fewer nodes and shorter links on small screens (better battery and speed)
-    var small = w < 700;
-    linkDist = small ? 100 : 140;
-    var target = Math.round(Math.min((w * h) / (small ? 16000 : 15000), small ? 40 : 80));
-
-    while (nodes.length < target) nodes.push(makeNode());
-    if (nodes.length > target) nodes.length = target;
-
-    if (!animate) draw();
-  }
-
-  function step(dt) {
-    var margin = 20;
-    for (var i = 0; i < nodes.length; i++) {
-      var n = nodes[i];
-      n.x += n.vx * dt;
-      n.y += n.vy * dt;
-      if (n.x < -margin) n.x = w + margin;
-      if (n.x > w + margin) n.x = -margin;
-      if (n.y < -margin) n.y = h + margin;
-      if (n.y > h + margin) n.y = -margin;
-    }
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-
-    // links
-    ctx.lineWidth = 1;
-    for (var i = 0; i < nodes.length; i++) {
-      for (var j = i + 1; j < nodes.length; j++) {
-        var dx = nodes[i].x - nodes[j].x;
-        var dy = nodes[i].y - nodes[j].y;
-        var d = Math.sqrt(dx * dx + dy * dy);
-        if (d < linkDist) {
-          ctx.strokeStyle = "rgba(" + RGB + "," + (0.22 * (1 - d / linkDist)).toFixed(3) + ")";
-          ctx.beginPath();
-          ctx.moveTo(nodes[i].x, nodes[i].y);
-          ctx.lineTo(nodes[j].x, nodes[j].y);
-          ctx.stroke();
-        }
-      }
-    }
-
-    // dots
-    ctx.fillStyle = "rgba(" + RGB + ", 0.45)";
-    for (var k = 0; k < nodes.length; k++) {
-      ctx.beginPath();
-      ctx.arc(nodes[k].x, nodes[k].y, 1.7, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  function loop(time) {
-    // dt = 1 at 60fps, so speed looks the same on 120Hz screens
-    var dt = lastTime ? Math.min((time - lastTime) / 16.667, 3) : 1;
-    lastTime = time;
-    step(dt);
-    draw();
-    rafId = requestAnimationFrame(loop);
-  }
-
-  function start() {
-    if (!animate || rafId) return;
-    lastTime = 0;
-    rafId = requestAnimationFrame(loop);
-  }
-
-  function stop() {
-    if (rafId) cancelAnimationFrame(rafId);
-    rafId = null;
-  }
-
-  window.addEventListener("resize", function () {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(resize, 150);
-  });
-
-  // pause when the tab is hidden
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) stop(); else start();
-  });
-
-  // footer toggle
-  function updateButton() {
-    if (!toggleBtn) return;
-    toggleBtn.textContent = "background animation: " + (animate ? "on" : "off");
-    toggleBtn.setAttribute("aria-pressed", animate ? "true" : "false");
-  }
-
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", function () {
-      animate = !animate;
-      try { localStorage.setItem("bgMotion", animate ? "on" : "off"); } catch (e) { /* ignore */ }
-      if (animate) start(); else { stop(); draw(); }
-      updateButton();
+  function markCurrent(id, target) {
+    nodes.forEach(function (n) {
+      var isChild = n.classList.contains("child");
+      var on = target ? (isChild && n.getAttribute("data-target") === target)
+                      : (!isChild && n.getAttribute("data-panel") === id);
+      if (on) n.setAttribute("aria-current", "true"); else n.removeAttribute("aria-current");
     });
   }
 
-  resize();
-  updateButton();
-  if (animate) start(); else draw();
+  function open(id, target, fromUser) {
+    if (ids.indexOf(id) === -1) id = "overview";
+    current = id;
+
+    if (wide.matches) {
+      panels.forEach(function (p) { p.classList.toggle("is-open", p.id === id); });
+      if (tabLabel) tabLabel.textContent = titleOf(id);
+      scroller.scrollTop = 0;
+    }
+    markCurrent(id, target);
+
+    if (target) {
+      var el = document.getElementById(target);
+      if (el) {
+        el.scrollIntoView({ block: "start", behavior: fromUser ? "smooth" : "auto" });
+        el.classList.add("flash");
+        setTimeout(function () { el.classList.remove("flash"); }, 1200);
+      }
+    } else if (!wide.matches && fromUser) {
+      document.getElementById(id).scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+
+    if (fromUser && wide.matches) {
+      var heading = document.getElementById(id + "-title");
+      if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus({ preventScroll: true }); }
+    }
+  }
+
+  // Map a hash (#work, #island, ...) to a panel and an optional card inside it
+  function fromHash() {
+    var h = location.hash.replace("#", "");
+    if (!h) return { id: "overview" };
+    if (ids.indexOf(h) !== -1) return { id: h };
+    var el = document.getElementById(h);
+    var panel = el && el.closest(".panel");
+    return panel ? { id: panel.id, target: h } : { id: "overview" };
+  }
+
+  function applyMode() {
+    root.classList.toggle("js-tabs", wide.matches);
+    var s = fromHash();
+    open(s.id, s.target, false);
+  }
+
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest("[data-panel]");
+    if (!link) return;
+    e.preventDefault();
+    var id = link.getAttribute("data-panel");
+    var target = link.getAttribute("data-target");
+    history.replaceState(null, "", "#" + (target || id));
+    open(id, target, true);
+  });
+
+  window.addEventListener("hashchange", function () {
+    var s = fromHash();
+    open(s.id, s.target, true);
+  });
+
+  if (wide.addEventListener) wide.addEventListener("change", applyMode);
+  else if (wide.addListener) wide.addListener(applyMode);
+
+  applyMode();
 })();
 
 
-/* ---------- 2. "Show more" toggles ---------- */
-document.querySelectorAll(".more").forEach(function (btn) {
-  var grid = btn.previousElementSibling;
-
-  // hide the button when the section has nothing extra to reveal
-  if (!grid || !grid.querySelector(".extra")) {
-    btn.style.display = "none";
-    return;
-  }
-
+/* ---------- 2. Output panel ---------- */
+(function () {
+  var btn = document.querySelector(".output-toggle");
+  var log = document.getElementById("output-log");
+  if (!btn || !log) return;
   btn.addEventListener("click", function () {
-    var open = grid.classList.toggle("open");
-    btn.textContent = open ? "Show less" : "Show more";
+    var hide = !log.hidden;
+    log.hidden = hide;
+    btn.textContent = hide ? "Show" : "Hide";
+    btn.setAttribute("aria-expanded", hide ? "false" : "true");
   });
-});
+})();
 
 
-/* ---------- 4. Showcase videos play in the page ---------- */
-// The thumbnail is a button; clicking it swaps in a YouTube player (standard youtube.com embed,
-// so YouTube sees the visitor's own sign-in), and the iframe loads only on demand.
+/* ---------- 3. Showcase videos play in the page ---------- */
+// The thumbnail is a button; clicking it swaps in a YouTube player,
+// so the iframe only loads when someone wants to watch.
 document.querySelectorAll(".yt").forEach(function (btn) {
   btn.addEventListener("click", function () {
     var id = btn.getAttribute("data-video");
@@ -190,7 +132,7 @@ document.querySelectorAll(".yt").forEach(function (btn) {
 });
 
 
-/* ---------- 3. Copy Discord handle ---------- */
+/* ---------- 4. Copy Discord handle ---------- */
 (function () {
   var btn = document.getElementById("copy-discord");
   var status = document.getElementById("copy-status");
@@ -217,7 +159,7 @@ document.querySelectorAll(".yt").forEach(function (btn) {
   function show(ok) {
     clearTimeout(resetTimer);
     if (ok) {
-      btn.textContent = "Copied!";
+      btn.textContent = "Copied";
       btn.classList.add("done");
       if (status) status.textContent = "Paste it into Discord's Add Friend box.";
     } else {
