@@ -75,6 +75,10 @@
     root.classList.toggle("js-tabs", wide.matches);
     var s = fromHash();
     open(s.id, s.target, false);
+    // On narrow screens every section is on one page: jump to the one in the link
+    if (!wide.matches && location.hash && !s.target) {
+      document.getElementById(s.id).scrollIntoView({ block: "start" });
+    }
   }
 
   document.addEventListener("click", function (e) {
