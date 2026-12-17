@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lamcellari · Roblox &amp; Backend Developer</title>
-<meta name="description" content="Roblox &amp; backend developer and Computer Science student. Luau, Python and Discord bots: gameplay systems, debugging existing codebases and performance troubleshooting.">
+<title>Lamcellari · Roblox Scripter</title>
+<meta name="description" content="Roblox scripter and Computer Science student. Luau, Python and Discord bots: gameplay systems, debugging existing codebases and performance troubleshooting.">
 <meta name="theme-color" content="#0B0F17">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -14,8 +17,9 @@
 
 <header>
   <h1><span>&gt;</span> lamcellari</h1>
-  <p class="role">Roblox &amp; Backend Developer</p>
-  <p class="tag">Gameplay systems, DataStores, bug fixing and Discord bots, written in Luau and Python.</p>
+  <p class="role">Roblox Scripter · Luau &amp; Python</p>
+  <p class="tag">Gameplay systems, DataStores, bug fixing and Discord bots.</p>
+  <p class="status"><span class="dot" aria-hidden="true"></span>Open for commissions</p>
   <div class="cta">
     <a class="btn" href="https://discordapp.com/users/347290350395588608">Hire me on Discord</a>
     <a class="btn ghost" href="#projects">View projects</a>
@@ -32,7 +36,7 @@
     <ul class="about-facts" aria-label="Quick facts">
       <li><b>Studying</b> <span>Computer Science</span></li>
       <li><b>Main language</b> <span>Luau</span></li>
-      <li><b>Also</b> <span>Python, Java, Discord bots</span></li>
+      <li><b>Also</b> <span>Python, Discord bots</span></li>
       <li><b>Focus</b> <span>Systems, debugging, performance</span></li>
     </ul>
   </div>
@@ -44,10 +48,7 @@
     <li><b>Script Repair</b> <span>Debugging, repairing, and completing broken or AI-generated scripts. Scope is agreed in the quote; some scripts are better rebuilt than patched.</span></li>
     <li><b>Data Systems</b> <span>DataStores and saving/loading systems.</span></li>
     <li><b>Combat Systems</b> <span>Projectile, weapon, and combat mechanics.</span></li>
-    <li><b>Gameplay Systems</b> <span>Currency, shops, ranges, and other small-to-medium systems.</span></li>
-    <li><b>Admin Systems</b> <span>Cmdr configuration and custom admin functionality.</span></li>
-    <li><b>Backend &amp; Integrations</b> <span>Python, Java, Discord bots, and webhooks.</span></li>
-    <li><b>Code Quality</b> <span>Modular development, Rojo, Git, and optimization.</span></li>
+    <li><b>Gameplay &amp; Admin</b> <span>Currency, shops, ranges, Cmdr admin commands, Discord bots and webhooks.</span></li>
   </ul>
 </section>
 
@@ -68,19 +69,19 @@
       <div class="thumb"><img src="img/ethania.png" alt="Island of Redius screenshot" loading="lazy"></div>
       <div class="body">
         <h3>Island of Redius</h3>
-        <p class="meta"><span class="role-chip">Sole Scripter</span> <span class="meta-note">2+ years</span></p>
-        <p>A medieval combat game from the Realm of Ethania group, with swords, shields, bows and animated combat. I have been the only scripter for over two years, taking over after the previous scripter left.</p>
+        <p class="meta"><span class="role-chip">Sole Scripter</span> <span class="meta-note">2+ years · private</span></p>
+        <p>A medieval combat game from the Realm of Ethania group, with swords, shields, bows and animated combat. I was its only scripter for over two years, taking over the existing codebase after the previous scripter left. The game is now private, so I can show it on a call or through the demos below.</p>
         <h4>What I implemented</h4>
         <ul class="dots">
           <li><span class="ck">›</span>Rebuilt and optimized many existing systems</li>
-          <li><span class="ck">›</span>Combat and projectile systems</li>
-          <li><span class="ck">›</span>Inventory system</li>
-          <li><span class="ck">›</span>DataStore architecture</li>
-          <li><span class="ck">›</span>Ongoing maintenance and updates</li>
+          <li><span class="ck">›</span>Found and fixed a freeze on sword equip using the MicroProfiler</li>
+          <li><span class="ck">›</span>Ranged weapon system, plus special tools built on top of it</li>
+          <li><span class="ck">›</span>Ragdolls</li>
+          <li><span class="ck">›</span>Maintenance and updates for the whole project</li>
         </ul>
         <p class="built"><b>Technologies:</b> Roblox, Luau, Rojo</p>
         <p class="meta-note">Group: <a href="https://www.roblox.com/communities/6723054/Realm-of-Ethania" target="_blank" rel="noopener">Realm of Ethania</a></p>
-        <div class="proj-links"><a class="view" href="https://www.roblox.com/games/5194316004/Island-of-Redius" target="_blank" rel="noopener">View on Roblox &rarr;</a></div>
+        <div class="proj-links"><a class="view" href="#showcase">Watch the demos &rarr;</a></div>
       </div>
     </article>
 
@@ -88,14 +89,13 @@
       <div class="thumb"><img src="img/zo-legacy.png" alt="ZO Legacy screenshot" loading="lazy"></div>
       <div class="body">
         <h3>ZO Legacy</h3>
-        <p class="meta"><span class="role-chip">Scripter</span></p>
-        <p>Scripter at ZO Legacy, one of the game's two scripters. I maintain and troubleshoot existing systems, implement features for ongoing updates, and contribute ideas for future development.</p>
-        <h4>What I do</h4>
+        <p class="meta"><span class="role-chip">Scripter</span> <span class="meta-note">since Aug 2026</span></p>
+        <p>One of the game's two scripters. I work inside an established codebase written by other developers: tracing bugs through systems I didn't write, and adding features without breaking what's already live.</p>
+        <h4>What I built and fixed</h4>
         <ul class="dots">
-          <li><span class="ck">›</span>Implement requested features and updates</li>
-          <li><span class="ck">›</span>Maintain and troubleshoot existing game systems</li>
-          <li><span class="ck">›</span>Investigate performance issues and technical problems</li>
-          <li><span class="ck">›</span>Propose gameplay ideas and features for consideration</li>
+          <li><span class="ck">›</span>Halloween pumpkin event with respawn timers and currency rewards</li>
+          <li><span class="ck">›</span>Fixed delayed mobile controls</li>
+          <li><span class="ck">›</span>Ongoing features, maintenance and troubleshooting for live updates</li>
         </ul>
         <p class="meta-note">Part of <a href="https://www.roblox.com/communities/32788046/SEIKA#!/about" target="_blank" rel="noopener">SEIKA</a>.</p>
         <p class="built"><b>Technologies:</b> Roblox, Luau</p>
@@ -112,12 +112,14 @@
         <h4>What I implemented</h4>
         <ul class="dots">
           <li><span class="ck">›</span>An oxygen system</li>
-          <li><span class="ck">›</span>Investigation of performance issues such as FPS drops</li>
-          <li><span class="ck">›</span>Troubleshooting of existing framework components</li>
+          <li><span class="ck">›</span>A DataStore system</li>
+          <li><span class="ck">›</span>A memory manager using MemoryStoreService, to cut down DataStore writes</li>
+          <li><span class="ck">›</span>Found a GUI lagging players using the MicroProfiler</li>
+          <li><span class="ck">›</span>Maintained the inventory and other framework components</li>
         </ul>
         <p class="meta-note">Archived project</p>
         <p class="meta-note">Group: <a href="https://www.roblox.com/communities/4423955/Citramaria" target="_blank" rel="noopener">Citramaria</a></p>
-        <p class="built"><b>Technologies:</b> Roblox, Luau, system development, debugging</p>
+        <p class="built"><b>Technologies:</b> Roblox, Luau</p>
         <div class="proj-links"><a class="view" href="https://www.roblox.com/games/2355335802/Lands-of-Citramaria" target="_blank" rel="noopener">View on Roblox &rarr;</a></div>
       </div>
     </article>
@@ -125,6 +127,19 @@
   </div>
   <button class="more" type="button">Show more</button>
 </section>
+
+<!-- VOUCHES: remove the comment markers around this section once you have a real quote.
+     Only use the person's exact words and only with their permission.
+<section id="vouches">
+  <h2><span class="sym">// </span>What people say</h2>
+  <div class="vouches">
+    <blockquote class="vouch">
+      <p>"Their quote goes here, in their own words."</p>
+      <footer>Name · Founder, ZO Legacy</footer>
+    </blockquote>
+  </div>
+</section>
+-->
 
 <section id="showcase">
   <h2><span class="sym">// </span>Showcase</h2>
@@ -170,36 +185,29 @@
 
 <section id="code">
   <h2><span class="sym">// </span>Clean, modular code</h2>
-  <p>I write code in small, single-purpose modules so your team can read, review and extend it after handoff. When the project allows it, I also use <b>Rojo</b> and <b>Git</b> for syncing and version control. The structure below is an illustrative example, not a specific client project.</p>
+  <p>Most of my work is in closed games, so here is a public example: <b>DataService</b>, a small ProfileStore wrapper I wrote for player data. It is built with <b>Rojo</b> and <b>Git</b>, like my client work when the project allows it.</p>
 
   <div class="code-grid">
-    <pre class="tree" aria-label="Example Rojo project structure"><code><span class="dir">src/</span>
-├─ <span class="dir">ServerScriptService/</span>
-│  ├─ Main.server.luau
-│  └─ <span class="dir">Services/</span>
-│     ├─ DataService.luau
-│     └─ CombatService.luau
-├─ <span class="dir">ReplicatedStorage/</span>
-│  ├─ <span class="dir">Shared/</span>
-│  │  ├─ Projectile.luau
+    <pre class="tree" aria-label="DataService repository structure"><code><span class="dir">dataservice/</span>
+├─ <span class="dir">src/</span>
+│  ├─ <span class="dir">DataService/</span>
+│  │  ├─ init.luau
+│  │  ├─ ProfileTemplate.luau
 │  │  └─ Signal.luau
-│  └─ <span class="dir">Remotes/</span>
-└─ <span class="dir">StarterPlayerScripts/</span>
-   └─ <span class="dir">Controllers/</span>
-      └─ InputController.luau
+│  └─ <span class="dir">Example/</span>
+│     └─ Leaderstats.server.luau
+├─ README.md
 <span class="dim">default.project.json</span></code></pre>
 
     <ul class="checks">
-      <li><span class="ck">✓</span>Services and controllers, no 2,000-line scripts</li>
-      <li><span class="ck">✓</span>Shared modules reused on server and client</li>
-      <li><span class="ck">✓</span>Git history where used, so changes can be reviewed or rolled back</li>
-      <li><span class="ck">✓</span>Written with server performance and network traffic in mind</li>
+      <li><span class="ck">✓</span>Session locking through ProfileStore, so two servers never overwrite the same save</li>
+      <li><span class="ck">✓</span>Validated writes: unknown keys or wrong types are refused instead of saved</li>
+      <li><span class="ck">✓</span>A Changed signal keeps UI and leaderstats in sync</li>
+      <li><span class="ck">✓</span>Uses a mock store in Studio, so testing never touches real player data</li>
     </ul>
   </div>
 
-  <!-- Most of my work is for closed games, so only link public repos here,
-       e.g. https://github.com/LamTraveller/your-module -->
-  <a class="view-link" href="https://github.com/LamTraveller" target="_blank" rel="noopener">My GitHub &rarr;</a>
+  <a class="view-link" href="https://github.com/LamTraveller/dataservice" target="_blank" rel="noopener">DataService on GitHub &rarr;</a>
 </section>
 
 <section id="pricing">
@@ -228,9 +236,8 @@
   <p class="note">One revision round is included for small systems and medium systems. Revisions must stay within the originally agreed requirements. New features, changed requirements and additional work are priced separately.</p>
   <p class="note">A fixed quote is agreed upon before work begins.</p>
   <p class="note"><b>Payment:</b> PayPal (EUR) preferred.</p>
-  <!-- ROBUX TERMS: if you want a fixed rate, replace "at the current DevEx rate" with e.g. "at 1,000 R$ = €X". -->
-  <p class="note robux"><b>Robux accepted:</b> Euro prices are converted at the current DevEx rate. The client covers Roblox fees (such as marketplace cuts) and applicable taxes, so the amount received after DevEx matches the agreed quote.</p>
-  <p class="note">Prices exclude taxes, which are covered by the client.</p>
+  <!-- ROBUX TERMS: to show fixed Robux prices, add them to each tier, e.g. <span class="price">from €15 · ~X R$</span> -->
+  <p class="note robux"><b>Robux accepted:</b> converted from the euro price at the DevEx rate, with Roblox's cut added on top so the quote stays the same.</p>
 </section>
 
 <section>
@@ -238,13 +245,13 @@
   <ol>
     <li><span class="num">01</span>Message me on Discord with what you need, your budget and any deadline.</li>
     <li><span class="num">02</span>I reply within 24 hours with a quote and timeline.</li>
-    <li><span class="num">03</span>50% upfront or milestone payments. Refund if I can't deliver. Scope, deliverables, exclusions and the included revision round are agreed before work begins. The refund applies if I can't deliver that agreed scope, not to later scope changes or additional requests.</li>
+    <li><span class="num">03</span>50% upfront or by milestone. Full refund if I can't deliver the agreed scope.</li>
   </ol>
 </section>
 
 <section id="contact">
   <h2><span class="sym">// </span>Contact</h2>
-  <p>Fastest reply on Discord.</p>
+  <p>Fastest reply on Discord, where I go by lamtrav.</p>
   <div class="discord">
     <span class="handle">@lamtrav</span>
     <button class="copy" id="copy-discord" type="button" data-copy="lamtrav">Copy handle</button>
